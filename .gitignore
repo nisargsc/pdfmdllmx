@@ -1,0 +1,92 @@
+data/
+examples/
+output/
+# Sane defaults for a Python (uvicorn/FastAPI) project
+
+# Environment
+.env
+.env.*.local
+.env.local
+.venv/
+venv/
+env/
+ENV/
+
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+pip-wheel-metadata/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit tests / coverage / caches
+.pytest_cache/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+htmlcov/
+nosetests.xml
+coverage.xml
+.hypothesis/
+
+# Type checkers / linters
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+
+# IDEs / editors
+.vscode/
+.idea/
+*.iml
+
+# Jupyter
+.ipynb_checkpoints
+
+# Documentation
+docs/_build/
+
+# PyInstaller
+*.spec
+*.manifest
+
+# Local DB / files
+*.sqlite3
+instance/
+media/
+*.log
+logs/
+
+# Build artifacts
+*.egg
+*.whl
+*.so
+
+# Misc
+__pypackages__/
+.ropeproject
+.spyproject
+.spyderproject
+.DS_Store
+Thumbs.db
+desktop.ini
