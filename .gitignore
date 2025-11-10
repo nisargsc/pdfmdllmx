@@ -1,6 +1,7 @@
 data/
 examples/
 output/
+.retriever_index/
 # Sane defaults for a Python (uvicorn/FastAPI) project
 
 # Environment

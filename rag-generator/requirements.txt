@@ -1,0 +1,35 @@
+# RAG Generator Module Dependencies
+
+# Environment Configuration
+python-dotenv>=1.0.0  # Load environment variables from .env file
+
+# LLM Client
+requests>=2.32.0  # HTTP client for Ollama API
+tiktoken>=0.5.0  # Token counting and management
+
+# CLI Interface
+rich>=14.2.0  # Beautiful CLI formatting and display
+
+# Data Validation
+pydantic>=2.12.0  # Configuration validation (may already be installed)
+
+# Already available from main project
+numpy>=2.3.0  # Array operations (via retriever)
+
+# Integration Requirements
+# Note: The retriever module is required and should be available in the parent directory
+# The retriever module has its own requirements (see ../retriever/requirements.txt)
+
+# Required retriever module dependencies (for reference):
+# - sentence-transformers>=5.1.0
+# - faiss-cpu>=1.12.0
+# - rank-bm25>=0.2.2
+# - langchain-core>=1.0.0
+# - langchain-text-splitters>=1.0.0
+# - langchain-community>=0.4.0
+
+# External Services Required:
+# - Ollama: Must be installed and running (https://ollama.ai)
+#   Install: brew install ollama (macOS)
+#   Run: ollama serve
+#   Pull model: ollama pull llama3.2

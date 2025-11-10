@@ -1,0 +1,21 @@
+# Retriever Module Dependencies
+# Core AI/ML Libraries
+sentence-transformers>=5.1.0  # BGE embeddings and transformer models
+faiss-cpu>=1.12.0  # Vector similarity search
+rank-bm25>=0.2.2  # Sparse retrieval (BM25 algorithm)
+
+# Langchain ecosystem
+langchain-core>=1.0.0  # Core langchain abstractions
+langchain-text-splitters>=1.0.0  # Advanced text splitting
+langchain-community>=0.4.0  # Community integrations
+
+# Data validation and CLI
+pydantic>=2.12.0  # Configuration and data validation
+rich>=14.2.0  # Beautiful CLI interface
+
+# Already available from main project
+numpy>=2.3.0
+requests>=2.32.0
+
+# Note: PyTorch is installed as a dependency of sentence-transformers
+# The above packages will install their dependencies automatically
