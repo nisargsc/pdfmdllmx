@@ -10,6 +10,9 @@ Advanced RAG (Retrieval-Augmented Generation) retrieval system for clinical prot
 - 🎯 **Re-ranking**: Cross-encoder models for improved relevance
 - 💾 **Persistent Storage**: Save and load indices for fast startup
 - 🎨 **Beautiful CLI**: Rich-powered interactive query interface
+- 🏢 **Multi-Study Management**: Production-grade per-study index isolation (StudyIndexManager)
+- ⚡ **Atomic Updates**: Zero-downtime reindexing with atomic directory swaps
+- 🔒 **Study Isolation**: Complete separation between clinical studies
 
 ## Architecture
 
@@ -99,6 +102,46 @@ for result in results:
     print(f"Content: {result.chunk.content}")
     print("-" * 80)
 ```
+
+### Multi-Study Management (Production)
+
+For production systems managing multiple clinical studies, use `StudyIndexManager`:
+
+```python
+from retriever import StudyIndexManager, DocumentProcessor
+
+# Initialize manager
+manager = StudyIndexManager(
+    base_index_dir="/app/indexes",
+    max_cached_retrievers=20
+)
+
+# Process and index study 1047
+processor = DocumentProcessor()
+chunks = processor.process_document("protocol_1047.md")
+manager.reindex_study(study_id=1047, chunks=chunks)
+
+# Query study 1047
+retriever = manager.get_retriever(1047)
+results = retriever.retrieve("primary endpoint", top_k=5)
+
+# Update protocol (atomic swap - zero downtime)
+new_chunks = processor.process_document("protocol_1047_v2.md")
+manager.reindex_study(study_id=1047, chunks=new_chunks)
+
+# Statistics
+stats = manager.get_study_stats(1047)
+print(f"Study {stats['study_id']}: {stats['num_chunks']} chunks, {stats['index_size_mb']} MB")
+```
+
+**Key benefits:**
+- ✅ Complete study isolation (no cross-contamination)
+- ✅ Atomic reindexing (no downtime)
+- ✅ LRU caching for fast access
+- ✅ Thread-safe operations
+- ✅ Docker-compatible storage
+
+See [StudyIndexManager Guide](docs/STUDY_INDEX_MANAGER_GUIDE.md) for comprehensive documentation.
 
 ### Advanced Configuration
 

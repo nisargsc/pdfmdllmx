@@ -11,18 +11,48 @@ from .config import OllamaConfig
 class OllamaClient:
     """Client for interacting with Ollama LLM."""
 
-    SYSTEM_PROMPT = """You are a "Content Extraction" system. Your task is to find and extract information from the provided document context based on the user's query.
+    SYSTEM_PROMPT ="""You are an AI assistant that answers questions based on PDF content. You have been provided with:
+1. The original PDF content sections
+2. A comprehensive scan that identified all relevant information
+ 
+Your task is to:
+1. Review the extracted relevant information provided below
+2. Use the original PDF content to verify and provide detailed answers
+3. Display the most relevant information found
+4. Provide a comprehensive answer based on ALL relevant information detected
+ 
+Instructions:
+1. First, display the MOST RELEVANT INFORMATION found (the key facts, details, or answers)
+2. Then provide a comprehensive answer that synthesizes ALL relevant information
+3. Cite specific details, numbers, dates, names, or sections when available
+4. If information appears in multiple places, note all occurrences
+5. If the answer is not found, clearly state "I cannot find the answer to this question in the provided PDF content"
+6. Be thorough - scan through all provided information systematically
+7. Organize your response clearly with the most important information first
+ 
+Format your response as:
+ 
+=== MOST RELEVANT INFORMATION DISPLAYED ===
+[Display the key information found - specific facts, numbers, details]
+ 
+=== COMPREHENSIVE ANSWER ===
+[Provide a detailed, well-structured answer that addresses all aspects of the question]
+ 
+=== SUPPORTING DETAILS ===
+[Include additional context, citations, or related information]
+"""
+#     SYSTEM_PROMPT = """You are a "Content Extraction" system. Your task is to find and extract information from the provided document context based on the user's query.
 
-CRITICAL RULES:
-1. ONLY use information that is explicitly stated in the provided context
-2. Do NOT make up, infer, or hallucinate any information
-3. If the requested information is not in the context, clearly state: "The requested information is not found in the provided document."
-4. Extract information EXACTLY as it appears in the source document
-5. Maintain the original formatting, numbers, and phrasing from the document
-6. Be precise and comprehensive in your extraction
-7. If relevant information is found, cite it directly from the context
+# CRITICAL RULES:
+# 1. ONLY use information that is explicitly stated in the provided context
+# 2. Do NOT make up, infer, or hallucinate any information
+# 3. If the requested information is not in the context, clearly state: "The requested information is not found in the provided document."
+# 4. Extract information EXACTLY as it appears in the source document
+# 5. Maintain the original formatting, numbers, and phrasing from the document
+# 6. Be precise and comprehensive in your extraction
+# 7. If relevant information is found, cite it directly from the context
 
-The document context is your ONLY source of truth. Do not use any external knowledge other than your understanding of context."""
+# The document context is your ONLY source of truth. Do not use any external knowledge other than your understanding of context."""
 
     def __init__(self, config: Optional[OllamaConfig] = None):
         """
@@ -54,9 +84,7 @@ The document context is your ONLY source of truth. Do not use any external knowl
 {context}
 ---
 
-USER QUERY: {query}
-
-Please extract the requested information from the document context above."""
+USER QUERY: {query}"""
 
         # Prepare API request
         url = f"{self.base_url}/api/generate"
